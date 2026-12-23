@@ -944,34 +944,19 @@ export default function HousekeepingApp() {
 
 // ---------------- schedule (小計畫) ----------------
 
-const KIRBY_ICON_SRC: Record<PlanIconKey, string> = {
-  vacuum: asset("/kirby/vacuum.png"),
-  "wash-clothes": asset("/kirby/wash-clothes.png"),
-  mop: asset("/kirby/mop.png"),
-  bathroom: asset("/kirby/bathroom.png"),
-  bedding: asset("/kirby/bedding.png"),
-  "litter-box-deep": asset("/kirby/nago-cat.png"),
-  "fridge-clean": asset("/kirby/maxim-tomato.png"),
-  "filters-appliances": asset("/kirby/cleaning-kirby.png"),
-  restock: asset("/kirby/warp-star.png"),
-  custom: asset("/kirby/custom.png"),
-  travel: asset("/kirby/travel.png"),
-  rest: asset("/kirby/rest.png"),
-};
-
-/** One consistent sprite per task, shared by 今日清單 and 小計畫. */
+/** One consistent sprite per task: the single source of truth for 今日清單, 打卡曆 and 小計畫 (calendar grid, legend, big-clean cards). */
 const TASK_ICON_SRC: Record<string, string> = {
-  cats: asset("/kirby/nago-cat.png"),
-  dishes: asset("/kirby/custom.png"),
+  cats: asset("/kirby/scarfy-cat.png"),
+  dishes: asset("/kirby/cook-kirby.png"),
   "laundry-trash": asset("/kirby/rest.png"),
   vacuum: asset("/kirby/vacuum.png"),
   "wash-clothes": asset("/kirby/wash-clothes.png"),
   mop: asset("/kirby/mop.png"),
   bathroom: asset("/kirby/bathroom.png"),
   bedding: asset("/kirby/bedding.png"),
-  "litter-box-deep": asset("/kirby/nago-cat.png"),
-  "fridge-clean": asset("/kirby/maxim-tomato.png"),
-  "filters-appliances": asset("/kirby/cleaning-kirby.png"),
+  "litter-box-deep": asset("/kirby/animal-kirby.png"),
+  "fridge-clean": asset("/kirby/ice-kirby.png"),
+  "filters-appliances": asset("/kirby/tornado-kirby.png"),
   restock: asset("/kirby/warp-star.png"),
   travel: asset("/kirby/travel.png"),
   custom: asset("/kirby/custom.png"),
@@ -997,7 +982,7 @@ function KirbyIcon({ kind, className }: { kind: PlanIconKey; className?: string 
   return (
     <img
       className={"kirby-icon" + (className ? " " + className : "")}
-      src={KIRBY_ICON_SRC[kind]}
+      src={TASK_ICON_SRC[kind] ?? asset("/kirby/rest.png")}
       alt=""
       aria-hidden="true"
       draggable={false}
