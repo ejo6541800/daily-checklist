@@ -71,7 +71,7 @@ eq("Dec 25 travel", resolveDayPlan("2026-12-25", null)?.travelNote, "小琉球�
 const ov: ScheduleOverrides = { days: { "2027-01-03": { reminderTime: "20:30", addedTasks: [{ id: "custom-1", title: "補貓砂" }], hiddenTaskIds: ["bathroom"] } } };
 const j3 = resolveDayPlan("2027-01-03", ov)!;
 eq("override reminder", j3.reminderText, "20:30 提醒");
-eq("override tasks (hide 刷浴室, add 補貓砂)", j3.tasks.map((x) => x.title), ["貓咪照護", "桌面與碗盤", "衣物與垃圾", "換寢具", "補貓砂"]);
+eq("override tasks (hide 刷浴室, add 補貓砂)", j3.tasks.map((x) => x.title), ["貓咪照護", "整理桌面", "垃圾", "換寢具", "補貓砂"]);
 
 const dec = monthScheduleRows(2026, 12, "2026-12-23", null);
 eq("Dec schedule rows", dec.map((r) => r.date + " " + r.time + " " + r.summary), [

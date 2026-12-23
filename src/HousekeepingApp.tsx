@@ -1020,7 +1020,7 @@ function ScheduleTab({
             ›
           </button>
         </div>
-        <p className="plan-daily-note">每天固定：貓咪照護 · 桌面碗盤 · 衣物垃圾</p>
+        <p className="plan-daily-note">每天固定：貓咪照護 · 整理桌面 · 垃圾</p>
         <div className="calendar-weekdays plan-weekdays">
           {WEEKDAY_HEADERS.map((label) => (
             <span key={label}>{label}</span>

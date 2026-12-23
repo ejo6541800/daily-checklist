@@ -24,14 +24,14 @@ export const DAILY_TASKS: TaskItem[] = [
   {
     id: "dishes",
     tag: "每天",
-    title: "桌面與碗盤",
+    title: "整理桌面",
     steps: "收飲料杯和垃圾・洗當天碗盤晾乾・擦桌面",
   },
   {
     id: "laundry-trash",
     tag: "每天",
-    title: "衣物與垃圾",
-    steps: "髒衣丟洗衣籃・廚餘和滿的垃圾袋綁好拿去丟",
+    title: "垃圾",
+    steps: "廚餘和滿的垃圾袋綁好拿去丟",
   },
 ];
 
@@ -46,7 +46,7 @@ const WASH_CLOTHES_TASK: TaskItem = {
   id: "wash-clothes",
   tag: "每週",
   title: "洗衣服",
-  steps: "髒衣分類洗・晾乾・收折歸位",
+  steps: "髒衣整理分類洗・晾乾・收折歸位",
 };
 
 const MOP_TASK: TaskItem = {
