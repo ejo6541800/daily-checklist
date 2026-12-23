@@ -1895,3 +1895,70 @@ iframe[title="Powered by Netlify"] {
   width: 30px;
   height: 30px;
 }
+
+/* v12: 2-column 本月小事統計 grid */
+.task-count-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.task-count-tile {
+  min-width: 0;
+  padding: 9px 10px 8px;
+  border-radius: 14px;
+  background: #fbf6ef;
+}
+.task-count-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.task-count-icon {
+  width: 22px;
+  height: 22px;
+}
+.task-count-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cocoa);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.task-count-tile .task-count {
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--puce);
+  white-space: nowrap;
+}
+.task-count-bar {
+  margin-top: 7px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--light-red);
+  overflow: hidden;
+}
+.task-count-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--puce);
+}
+
+/* v12: full legend of every housekeeping task on 小計畫 */
+.plan-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 4px;
+  justify-items: start;
+  padding-left: 6px;
+}
+.plan-legend-item {
+  gap: 4px;
+  white-space: nowrap;
+  min-width: 0;
+}

@@ -62,7 +62,7 @@ export interface MonthStats {
   completedDays: number;
   scheduledDays: number;
   completionRate: number;
-  taskCounts: Array<{ id: string; title: string; count: number }>;
+  taskCounts: Array<{ id: string; title: string; count: number; scheduled: number }>;
 }
 
 /** Stats for a month, counting days from the later of the 1st / start date up to min(today, month end). */
@@ -79,7 +79,7 @@ export function monthStats(
   const to = last < todayKey ? last : todayKey;
   let completedDays = 0;
   let scheduledDays = 0;
-  const counts = new Map<string, { id: string; title: string; count: number }>();
+  const counts = new Map<string, { id: string; title: string; count: number; scheduled: number }>();
 
   if (from <= to) {
     for (const key of eachDateKey(from, to)) {
@@ -98,7 +98,8 @@ export function monthStats(
       if (!plan) continue;
       const all: TaskItem[] = [...plan.tasks];
       for (const task of all) {
-        const entry = counts.get(task.id) ?? { id: task.id, title: task.title, count: 0 };
+        const entry = counts.get(task.id) ?? { id: task.id, title: task.title, count: 0, scheduled: 0 };
+        entry.scheduled += 1;
         if (checks[key]?.[task.id]) entry.count += 1;
         counts.set(task.id, entry);
       }

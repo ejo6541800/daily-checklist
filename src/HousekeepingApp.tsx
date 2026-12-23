@@ -965,12 +965,14 @@ const TASK_ICON_SRC: Record<string, string> = {
   mop: asset("/kirby/mop.png"),
   bathroom: asset("/kirby/bathroom.png"),
   bedding: asset("/kirby/bedding.png"),
+  travel: asset("/kirby/travel.png"),
+  custom: asset("/kirby/custom.png"),
 };
 
 function TaskIcon({ id, className }: { id: string; className?: string }) {
   return (
     <img
-      className={"task-sprite" + (className ? " " + className : "")}
+      className={"task-sprite kirby-icon" + (className ? " " + className : "")}
       src={TASK_ICON_SRC[id] ?? asset("/kirby/custom.png")}
       alt=""
       aria-hidden="true"
@@ -997,13 +999,17 @@ function KirbyIcon({ kind, className }: { kind: PlanIconKey; className?: string 
 
 const WEEKDAY_LABELS_SHORT = ["日", "一", "二", "三", "四", "五", "六"];
 
-const LEGEND: Array<{ kind: PlanIconKey; label: string }> = [
-  { kind: "vacuum", label: "吸地板" },
-  { kind: "wash-clothes", label: "洗衣" },
-  { kind: "mop", label: "拖地" },
-  { kind: "bathroom", label: "浴室" },
-  { kind: "bedding", label: "寢具" },
-  { kind: "travel", label: "旅遊" },
+/** Legend under the 小計畫 calendar: every housekeeping task + travel, same sprites as 今日清單. */
+const LEGEND: Array<{ id: string; label: string }> = [
+  { id: "cats", label: "貓咪照護" },
+  { id: "dishes", label: "整理桌面" },
+  { id: "laundry-trash", label: "垃圾" },
+  { id: "vacuum", label: "吸地板" },
+  { id: "wash-clothes", label: "洗衣" },
+  { id: "mop", label: "拖地" },
+  { id: "bathroom", label: "浴室" },
+  { id: "bedding", label: "寢具" },
+  { id: "travel", label: "旅遊" },
 ];
 
 const BIG_TASKS: Array<{ title: string; note: string; icon: PlanIconKey | "cat" }> = [
@@ -1033,7 +1039,7 @@ function ScheduleTab({
   const cells = monthGridCells(year, month, schedule);
   const periods = monthRestPeriods(year, month, schedule);
   const hasCustom = cells.some((c) => c?.icons.includes("custom"));
-  const legend = hasCustom ? [...LEGEND, { kind: "custom" as PlanIconKey, label: "加的小事" }] : LEGEND;
+  const legend = hasCustom ? [...LEGEND, { id: "custom", label: "加的小事" }] : LEGEND;
   return (
     <section className="tab-panel" aria-label="小計畫">
       <section className="card panel-card plan-card">
@@ -1085,8 +1091,8 @@ function ScheduleTab({
         </div>
         <div className="plan-legend" aria-label="圖示說明">
           {legend.map((item) => (
-            <span key={item.kind} className="plan-legend-item">
-              <KirbyIcon kind={item.kind} />
+            <span key={item.id} className="plan-legend-item">
+              <TaskIcon id={item.id} />
               {item.label}
             </span>
           ))}
@@ -1216,12 +1222,23 @@ function CalendarTab({
         {stats.taskCounts.length === 0 ? (
           <p className="empty-note">這個月還沒有紀錄喔</p>
         ) : (
-          stats.taskCounts.map((t) => (
-            <div key={t.id} className="task-count-row">
-              <span>{t.title}</span>
-              <span className="task-count">{t.count} 次</span>
-            </div>
-          ))
+          <div className="task-count-grid">
+            {stats.taskCounts.map((t) => {
+              const pct = t.scheduled > 0 ? Math.min(100, Math.round((t.count / t.scheduled) * 100)) : 0;
+              return (
+                <div key={t.id} className="task-count-tile">
+                  <div className="task-count-head">
+                    <TaskIcon id={t.id} className="task-count-icon" />
+                    <span className="task-count-name">{t.title}</span>
+                    <span className="task-count">{t.scheduled > 0 ? t.count + "/" + t.scheduled : t.count + " 次"}</span>
+                  </div>
+                  <div className="task-count-bar" aria-hidden="true">
+                    <span style={{ width: pct + "%" }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         )}
       </section>
     </section>
