@@ -58,16 +58,86 @@ const MOP_TASK: TaskItem = {
 
 const BATHROOM_TASK: TaskItem = {
   id: "bathroom",
-  tag: "每週",
+  tag: "每 2 週",
   title: "刷浴室",
   steps: "清排水孔毛髮・刷馬桶內壁與坐墊・洗洗手台鏡子・沖瓶底水垢",
 };
 
 const BEDDING_TASK: TaskItem = {
   id: "bedding",
-  tag: "每兩週",
+  tag: "每月",
   title: "換寢具",
   steps: "拆床單被套枕套去洗・換上乾淨的・雜物歸位",
+};
+
+export const LITTER_BOX_DEEP_TASK: TaskItem = {
+  id: "litter-box-deep",
+  tag: "每月",
+  title: "貓砂盆大洗",
+  steps: "倒掉舊砂・溫水加中性清潔劑刷洗盆與砂鏟・擦乾換新砂",
+};
+
+export const FRIDGE_CLEAN_TASK: TaskItem = {
+  id: "fridge-clean",
+  tag: "每月",
+  title: "冰箱整理",
+  steps: "丟過期食物・濕布擦層板",
+};
+
+export const FILTERS_APPLIANCES_TASK: TaskItem = {
+  id: "filters-appliances",
+  tag: "每月",
+  title: "濾網與家電",
+  steps: "洗冷氣和清淨機濾網晾乾・清吸塵器集塵盒和刷頭毛髮",
+};
+
+export const RESTOCK_TASK: TaskItem = {
+  id: "restock",
+  tag: "每月",
+  title: "日常補貨",
+  steps: "衛生紙・洗衣精・垃圾袋・貓砂・飼料",
+};
+
+/** Reminder time per date from the official monthly work schedule (only the time is ever shown). */
+const SCHEDULED_REMINDERS: Record<string, string> = {
+  // January 2027: 13:00 on 1/1 and on the weekend / on-call days; 16:30 on weekday day shifts.
+  "2027-01-01": "13:00 提醒",
+  "2027-01-02": "13:00 提醒",
+  "2027-01-03": "13:00 提醒",
+  "2027-01-04": "16:30 提醒",
+  "2027-01-05": "16:30 提醒",
+  "2027-01-06": "16:30 提醒",
+  "2027-01-07": "16:30 提醒",
+  "2027-01-08": "16:30 提醒",
+  "2027-01-09": "13:00 提醒",
+  "2027-01-10": "13:00 提醒",
+  "2027-01-11": "16:30 提醒",
+  "2027-01-12": "16:30 提醒",
+  "2027-01-13": "16:30 提醒",
+  "2027-01-14": "16:30 提醒",
+  "2027-01-15": "16:30 提醒",
+  "2027-01-16": "13:00 提醒",
+  "2027-01-17": "13:00 提醒",
+  "2027-01-18": "16:30 提醒",
+  "2027-01-19": "16:30 提醒",
+  "2027-01-20": "16:30 提醒",
+  "2027-01-21": "16:30 提醒",
+  "2027-01-22": "16:30 提醒",
+  "2027-01-23": "13:00 提醒",
+  "2027-01-24": "13:00 提醒",
+  "2027-01-25": "16:30 提醒",
+  "2027-01-26": "16:30 提醒",
+  "2027-01-27": "16:30 提醒",
+  "2027-01-28": "16:30 提醒",
+  "2027-01-29": "16:30 提醒",
+  "2027-01-30": "13:00 提醒",
+  "2027-01-31": "13:00 提醒",
+};
+
+/** Monthly big-clean chores placed on specific dates. */
+const MONTHLY_ASSIGNMENTS: Record<string, TaskItem[]> = {
+  "2027-01-09": [LITTER_BOX_DEEP_TASK, FRIDGE_CLEAN_TASK],
+  "2027-01-10": [FILTERS_APPLIANCES_TASK, RESTOCK_TASK],
 };
 
 const PLANNED_DAYS: DayPlan[] = [
@@ -154,11 +224,19 @@ export function generateDayPlan(dateKey: string, ignoreTravel = false): DayPlan 
   if (weekday === 6) {
     tasks.push(WASH_CLOTHES_TASK, MOP_TASK);
   }
-  if (weekday === 0) {
+  if (dateKey >= "2027-01-01") {
+    // From January 2027: bathroom every 2 weeks (1/3, 1/17, 1/31...), bedding once a month (1/24, 2/21...).
+    if (diffDays("2027-01-03", dateKey) % 14 === 0) tasks.push(BATHROOM_TASK);
+    if (diffDays("2027-01-24", dateKey) % 28 === 0) tasks.push(BEDDING_TASK);
+  } else if (weekday === 0) {
     tasks.push(BATHROOM_TASK);
     if (diffDays("2026-12-20", dateKey) % 14 === 0) {
       tasks.push(BEDDING_TASK);
     }
+  }
+
+  for (const monthly of MONTHLY_ASSIGNMENTS[dateKey] ?? []) {
+    if (!tasks.some((t) => t.id === monthly.id)) tasks.push(monthly);
   }
 
   return {
@@ -166,7 +244,7 @@ export function generateDayPlan(dateKey: string, ignoreTravel = false): DayPlan 
     shortDate: formatShortDate(dateKey),
     weekday: WEEKDAY_LABELS[weekday],
     dateText: formatDateText(dateKey),
-    reminderText: "16:30 提醒",
+    reminderText: SCHEDULED_REMINDERS[dateKey] ?? "16:30 提醒",
     tasks,
   };
 }

@@ -61,7 +61,7 @@ eq("travel day unmarked -> has tasks", (resolveDayPlan("2026-12-26", un)?.tasks.
 
 // multi-month generation
 const jan1 = resolveDayPlan("2027-01-01", null)!;
-eq("Jan 1 2027 reminder", jan1.reminderText, "16:30 提醒");
+eq("Jan 1 2027 reminder", jan1.reminderText, "13:00 提醒");
 eq("Jan 1 2027 tasks (daily)", jan1.tasks.map((x) => x.id), ["cats", "dishes", "laundry-trash"]);
 const jan2 = resolveDayPlan("2027-01-02", null)!;
 eq("Jan 2 2027 Saturday tasks (daily + vacuum + weekly)", jan2.tasks.map((x) => x.id), ["cats", "dishes", "laundry-trash", "vacuum", "wash-clothes", "mop"]);
@@ -71,7 +71,7 @@ eq("Dec 25 travel", resolveDayPlan("2026-12-25", null)?.travelNote, "小琉球�
 const ov: ScheduleOverrides = { days: { "2027-01-03": { reminderTime: "20:30", addedTasks: [{ id: "custom-1", title: "補貓砂" }], hiddenTaskIds: ["bathroom"] } } };
 const j3 = resolveDayPlan("2027-01-03", ov)!;
 eq("override reminder", j3.reminderText, "20:30 提醒");
-eq("override tasks (hide 刷浴室, add 補貓砂)", j3.tasks.map((x) => x.title), ["貓咪照護", "整理桌面", "垃圾", "換寢具", "補貓砂"]);
+eq("override tasks (hide 刷浴室, add 補貓砂)", j3.tasks.map((x) => x.title), ["貓咪照護", "整理桌面", "垃圾", "補貓砂"]);
 
 const dec = monthScheduleRows(2026, 12, "2026-12-23", null);
 eq("Dec schedule rows", dec.map((r) => r.date + " " + r.time + " " + r.summary), [
@@ -85,7 +85,7 @@ eq("Dec schedule rows", dec.map((r) => r.date + " " + r.time + " " + r.summary),
 ]);
 const jan = monthScheduleRows(2027, 1, "2026-12-23", null);
 eq("Jan schedule row count", jan.length, 31);
-eq("Jan first row", jan[0].date + " " + jan[0].time, "1/1（五） 16:30");
+eq("Jan first row", jan[0].date + " " + jan[0].time, "1/1（五） 13:00");
 const janLater = monthScheduleRows(2027, 1, "2027-01-10", null);
 eq("Jan from 1/10", janLater.length, 22);
 

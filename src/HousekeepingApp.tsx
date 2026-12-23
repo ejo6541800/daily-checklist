@@ -950,6 +950,10 @@ const KIRBY_ICON_SRC: Record<PlanIconKey, string> = {
   mop: asset("/kirby/mop.png"),
   bathroom: asset("/kirby/bathroom.png"),
   bedding: asset("/kirby/bedding.png"),
+  "litter-box-deep": asset("/kirby/nago-cat.png"),
+  "fridge-clean": asset("/kirby/maxim-tomato.png"),
+  "filters-appliances": asset("/kirby/cleaning-kirby.png"),
+  restock: asset("/kirby/warp-star.png"),
   custom: asset("/kirby/custom.png"),
   travel: asset("/kirby/travel.png"),
   rest: asset("/kirby/rest.png"),
@@ -965,6 +969,10 @@ const TASK_ICON_SRC: Record<string, string> = {
   mop: asset("/kirby/mop.png"),
   bathroom: asset("/kirby/bathroom.png"),
   bedding: asset("/kirby/bedding.png"),
+  "litter-box-deep": asset("/kirby/nago-cat.png"),
+  "fridge-clean": asset("/kirby/maxim-tomato.png"),
+  "filters-appliances": asset("/kirby/cleaning-kirby.png"),
+  restock: asset("/kirby/warp-star.png"),
   travel: asset("/kirby/travel.png"),
   custom: asset("/kirby/custom.png"),
 };
@@ -1009,14 +1017,18 @@ const LEGEND: Array<{ id: string; label: string }> = [
   { id: "mop", label: "拖地" },
   { id: "bathroom", label: "浴室" },
   { id: "bedding", label: "寢具" },
+  { id: "litter-box-deep", label: "貓砂盆大洗" },
+  { id: "fridge-clean", label: "冰箱整理" },
+  { id: "filters-appliances", label: "濾網與家電" },
+  { id: "restock", label: "日常補貨" },
   { id: "travel", label: "旅遊" },
 ];
 
-const BIG_TASKS: Array<{ title: string; note: string; icon: PlanIconKey | "cat" }> = [
-  { title: "濾網與家電", note: "濾網洗淨晾乾", icon: "vacuum" },
-  { title: "貓砂盆大洗", note: "刷洗換新砂", icon: "cat" },
-  { title: "冰箱整理", note: "清過期・擦層板", icon: "custom" },
-  { title: "日常補貨", note: "紙品・貓砂・飼料", icon: "travel" },
+const BIG_TASKS: Array<{ id: string; title: string; note: string }> = [
+  { id: "filters-appliances", title: "濾網與家電", note: "濾網洗淨晾乾" },
+  { id: "litter-box-deep", title: "貓砂盆大洗", note: "刷洗換新砂" },
+  { id: "fridge-clean", title: "冰箱整理", note: "清過期・擦層板" },
+  { id: "restock", title: "日常補貨", note: "紙品・貓砂・飼料" },
 ];
 
 function ScheduleTab({
@@ -1114,7 +1126,7 @@ function ScheduleTab({
         <div className="big-grid">
           {BIG_TASKS.map((item) => (
             <div key={item.title} className="big-tile">
-              {item.icon === "cat" ? <CatIcon className="big-icon" /> : <KirbyIcon kind={item.icon} className="big-icon" />}
+              <TaskIcon id={item.id} className="big-icon" />
               <span className="big-copy">
                 <strong>{item.title}</strong>
                 <small>{item.note}</small>

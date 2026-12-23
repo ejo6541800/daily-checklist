@@ -9,10 +9,10 @@ function eq(name: string, got: unknown, exp: unknown) {
 const none: ScheduleOverrides = { days: {}, updatedAt: null };
 eq("jan 2027 grid length (5 lead + 31)", monthGridCells(2027, 1, none).length, 36);
 eq("jan 2 sat extras", planGridCell("2027-01-02", none).icons, ["vacuum", "wash-clothes", "mop"]);
-eq("jan 3 sun extras", planGridCell("2027-01-03", none).icons, ["bathroom", "bedding"]);
+eq("jan 3 sun extras", planGridCell("2027-01-03", none).icons, ["bathroom"]);
 eq("jan 1 daily only", planGridCell("2027-01-01", none).icons, []);
-eq("jan 17 sun extras (bedding biweekly)", planGridCell("2027-01-17", none).icons, ["bathroom", "bedding"]);
-eq("jan 10 sun no bedding", planGridCell("2027-01-10", none).icons, ["vacuum", "bathroom"]);
+eq("jan 17 sun extras (bedding biweekly)", planGridCell("2027-01-17", none).icons, ["bathroom"]);
+eq("jan 10 sun no bedding", planGridCell("2027-01-10", none).icons, ["vacuum", "filters-appliances", "restock"]);
 eq("dec 25 travel", planGridCell("2026-12-25", none).icons, ["travel"]);
 eq("dec 10 before start", planGridCell("2026-12-10", none).beforeStart, true);
 eq("dec travel period", monthRestPeriods(2026, 12, none), ["12/25–12/27 小琉球旅遊"]);

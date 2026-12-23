@@ -9,6 +9,10 @@ export type PlanIconKey =
   | "mop"
   | "bathroom"
   | "bedding"
+  | "litter-box-deep"
+  | "fridge-clean"
+  | "filters-appliances"
+  | "restock"
   | "custom"
   | "travel"
   | "rest";
@@ -25,7 +29,17 @@ export interface PlanGridCell {
 }
 
 const DAILY_IDS = new Set(DAILY_TASKS.map((t) => t.id));
-const KNOWN_EXTRAS: PlanIconKey[] = ["vacuum", "wash-clothes", "mop", "bathroom", "bedding"];
+const KNOWN_EXTRAS: PlanIconKey[] = [
+  "vacuum",
+  "wash-clothes",
+  "mop",
+  "bathroom",
+  "bedding",
+  "litter-box-deep",
+  "fridge-clean",
+  "filters-appliances",
+  "restock",
+];
 
 const ICON_LABELS: Record<PlanIconKey, string> = {
   vacuum: "吸地板",
@@ -33,6 +47,10 @@ const ICON_LABELS: Record<PlanIconKey, string> = {
   mop: "拖地",
   bathroom: "浴室",
   bedding: "寢具",
+  "litter-box-deep": "貓砂盆大洗",
+  "fridge-clean": "冰箱整理",
+  "filters-appliances": "濾網與家電",
+  restock: "日常補貨",
   custom: "加的小事",
   travel: "旅遊",
   rest: "放假",
