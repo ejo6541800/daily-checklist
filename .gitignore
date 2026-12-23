@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.netlify/
+verify/
+backup-*
+*.log
+.env
+.env*
+icon-work/venv/
+kirby-work/

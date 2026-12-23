@@ -1,0 +1,316 @@
+
+/* ---------- v5: simpler layout ---------- */
+
+.app-frame {
+  padding-top: calc(8px + env(safe-area-inset-top));
+}
+
+.top-bar {
+  min-height: 40px;
+  margin: 2px 0 10px;
+}
+
+.top-bar .page-title {
+  margin: 0 2px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-streak {
+  margin-top: 0;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--light-red);
+  color: var(--cocoa);
+}
+
+.lock-button {
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: 0;
+  color: var(--silver);
+  opacity: 0.9;
+}
+
+.lock-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lock-button:active {
+  background: rgba(181, 172, 163, 0.16);
+}
+
+/* today: date strip */
+.date-bar {
+  margin-top: 0;
+  padding: 2px 0 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  margin-left: -4px;
+  margin-right: -4px;
+}
+
+.date-bar-inner {
+  gap: 2px;
+}
+
+.date-tab {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.date-tab.active {
+  background: var(--tab);
+  color: var(--tab-text);
+  box-shadow: none;
+}
+
+/* today: slim meta line */
+.day-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 4px 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.day-meta-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.day-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.edit-day-button {
+  padding: 3px 2px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--silver);
+  text-underline-offset: 3px;
+}
+
+/* tasks */
+.card {
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(83, 58, 51, 0.04);
+}
+
+.task-card {
+  margin-top: 2px;
+}
+
+.task-row {
+  gap: 12px;
+  padding: 13px 16px 12px;
+}
+
+.check-circle {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+}
+
+.task-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.task-tag {
+  background: transparent;
+  padding: 0;
+  color: var(--silver);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.task-steps {
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #8a7b72;
+}
+
+.travel-card {
+  margin-top: 2px;
+  padding: 18px 16px;
+  font-size: 15px;
+}
+
+/* actions: one row */
+.action-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.action-row .secondary-button,
+.action-row .primary-button {
+  flex: 1 1 0;
+  width: auto;
+  min-height: 46px;
+  margin-top: 0;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+.action-row .secondary-button {
+  border: 1px solid #e3c3cb;
+  background: transparent;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.action-row .primary-button {
+  box-shadow: none;
+}
+
+.save-hint {
+  min-height: 0;
+  height: 16px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--silver);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.save-hint.show {
+  opacity: 1;
+}
+
+/* calendar */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 2px 0 12px;
+  padding: 4px 0 6px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-item + .stat-item {
+  border-left: 1px solid var(--card-border);
+}
+
+.stats-strip .stat-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--cocoa);
+}
+
+.stats-strip .stat-label {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.panel-card {
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.month-nav {
+  margin-bottom: 8px;
+}
+
+.month-nav button {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.month-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cocoa);
+  text-align: center;
+}
+
+.calendar-cell {
+  min-height: 38px;
+  border-radius: 10px;
+}
+
+.calendar-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--silver);
+}
+
+.panel-card > .panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.task-count-row {
+  padding: 9px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.task-count {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* schedule */
+.schedule-row {
+  padding: 10px 0;
+  grid-template-columns: 78px 56px 1fr;
+}
+
+.monthly-item {
+  padding: 9px 0;
+}
+
+.monthly-item strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.monthly-item p {
+  margin-top: 2px;
+  font-size: 12.5px;
+}
