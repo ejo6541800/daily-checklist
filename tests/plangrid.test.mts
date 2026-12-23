@@ -23,7 +23,7 @@ const custom: ScheduleOverrides = { days: {
   "2027-01-13": { isRestDay: true, restLabel: "休", restNote: "回高雄" },
 } };
 eq("custom task icon", planGridCell("2027-01-05", custom).icons, ["custom"]);
-eq("user rest day", planGridCell("2027-01-12", custom).icons, ["rest"]);
+eq("user rest day", planGridCell("2027-01-12", custom).icons, []);
 eq("jan rest periods", monthRestPeriods(2027, 1, custom), ["1/12 放假", "1/13 回高雄"]);
 const untravel: ScheduleOverrides = { days: { "2026-12-26": { isRestDay: false } } };
 eq("travel cancelled by override", planGridCell("2026-12-26", untravel).rest, false);

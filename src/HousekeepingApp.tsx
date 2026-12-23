@@ -299,7 +299,7 @@ function Celebration({ onClose }: { onClose: () => void }) {
         <span className="celebration-sparkle s1" aria-hidden="true">✦</span>
         <span className="celebration-sparkle s2" aria-hidden="true">✧</span>
         <span className="celebration-sparkle s3" aria-hidden="true">✦</span>
-        <img src={asset("/kirby/rest.png")} alt="瓦豆魯迪" className="celebration-dee" />
+        <img src={asset("/icon-512.png")} alt="瓦豆魯迪" className="celebration-dee" />
         <p>今天通通搞定囉，公主殿下最棒！</p>
       </div>
     </div>
@@ -790,6 +790,7 @@ export default function HousekeepingApp() {
                       <span className="task-copy">
                         <span className="task-title-row">
                           <span className="task-title">{task.title}</span>
+                          <TaskIcon id={task.id} className="task-icon" />
                           {task.tag && task.tag !== "每天" ? <span className="task-tag">{task.tag}</span> : null}
                         </span>
                         {task.steps ? <span className="task-steps">{task.steps}</span> : null}
@@ -954,6 +955,34 @@ const KIRBY_ICON_SRC: Record<PlanIconKey, string> = {
   rest: asset("/kirby/rest.png"),
 };
 
+/** One consistent sprite per task, shared by 今日清單 and 小計畫. */
+const TASK_ICON_SRC: Record<string, string> = {
+  cats: asset("/kirby/nago-cat.png"),
+  dishes: asset("/kirby/custom.png"),
+  "laundry-trash": asset("/kirby/rest.png"),
+  vacuum: asset("/kirby/vacuum.png"),
+  "wash-clothes": asset("/kirby/wash-clothes.png"),
+  mop: asset("/kirby/mop.png"),
+  bathroom: asset("/kirby/bathroom.png"),
+  bedding: asset("/kirby/bedding.png"),
+};
+
+function TaskIcon({ id, className }: { id: string; className?: string }) {
+  return (
+    <img
+      className={"task-sprite" + (className ? " " + className : "")}
+      src={TASK_ICON_SRC[id] ?? asset("/kirby/custom.png")}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+    />
+  );
+}
+
+function CatIcon({ className }: { className?: string }) {
+  return <TaskIcon id="cats" className={className} />;
+}
+
 function KirbyIcon({ kind, className }: { kind: PlanIconKey; className?: string }) {
   return (
     <img
@@ -974,13 +1003,12 @@ const LEGEND: Array<{ kind: PlanIconKey; label: string }> = [
   { kind: "mop", label: "拖地" },
   { kind: "bathroom", label: "浴室" },
   { kind: "bedding", label: "寢具" },
-  { kind: "rest", label: "放假" },
   { kind: "travel", label: "旅遊" },
 ];
 
-const BIG_TASKS: Array<{ title: string; note: string; icon: PlanIconKey }> = [
+const BIG_TASKS: Array<{ title: string; note: string; icon: PlanIconKey | "cat" }> = [
   { title: "濾網與家電", note: "濾網洗淨晾乾", icon: "vacuum" },
-  { title: "貓砂盆大洗", note: "刷洗換新砂", icon: "rest" },
+  { title: "貓砂盆大洗", note: "刷洗換新砂", icon: "cat" },
   { title: "冰箱整理", note: "清過期・擦層板", icon: "custom" },
   { title: "日常補貨", note: "紙品・貓砂・飼料", icon: "travel" },
 ];
@@ -1020,7 +1048,12 @@ function ScheduleTab({
             ›
           </button>
         </div>
-        <p className="plan-daily-note">每天固定：貓咪照護 · 整理桌面 · 垃圾</p>
+        <p className="plan-daily-note">
+          每天固定：
+          <TaskIcon id="cats" className="plan-daily-icon" />貓咪照護 ·{" "}
+          <TaskIcon id="dishes" className="plan-daily-icon" />整理桌面 ·{" "}
+          <TaskIcon id="laundry-trash" className="plan-daily-icon" />垃圾
+        </p>
         <div className="calendar-weekdays plan-weekdays">
           {WEEKDAY_HEADERS.map((label) => (
             <span key={label}>{label}</span>
@@ -1081,7 +1114,7 @@ function ScheduleTab({
         <div className="big-grid">
           {BIG_TASKS.map((item) => (
             <div key={item.title} className="big-tile">
-              <KirbyIcon kind={item.icon} className="big-icon" />
+              {item.icon === "cat" ? <CatIcon className="big-icon" /> : <KirbyIcon kind={item.icon} className="big-icon" />}
               <span className="big-copy">
                 <strong>{item.title}</strong>
                 <small>{item.note}</small>

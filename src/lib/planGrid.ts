@@ -59,7 +59,7 @@ export function planGridCell(
       beforeStart: false,
       rest: true,
       restKind: kind,
-      icons: [kind],
+      icons: kind === "travel" ? ["travel"] : [],
       label: kind === "travel" ? "旅遊" : "放假",
     };
   }
