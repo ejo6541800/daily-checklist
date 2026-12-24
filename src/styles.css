@@ -1962,3 +1962,12 @@ iframe[title="Powered by Netlify"] {
   white-space: nowrap;
   min-width: 0;
 }
+
+/* restock note: wrap the full item list instead of truncating */
+.big-copy small {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: keep-all;
+  line-height: 1.35;
+}

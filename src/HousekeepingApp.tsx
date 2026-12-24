@@ -1013,7 +1013,7 @@ const BIG_TASKS: Array<{ id: string; title: string; note: string }> = [
   { id: "filters-appliances", title: "濾網與家電", note: "濾網洗淨晾乾" },
   { id: "litter-box-deep", title: "貓砂盆大洗", note: "刷洗換新砂" },
   { id: "fridge-clean", title: "冰箱整理", note: "清過期・擦層板" },
-  { id: "restock", title: "日常補貨", note: "紙品・貓砂・飼料" },
+  { id: "restock", title: "日常補貨", note: "衛生紙・洗衣精・柔軟精・濕紙巾・垃圾袋・貓砂・飼料" },
 ];
 
 function ScheduleTab({
