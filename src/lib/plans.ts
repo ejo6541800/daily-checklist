@@ -95,7 +95,7 @@ export const RESTOCK_TASK: TaskItem = {
   id: "restock",
   tag: "每月",
   title: "日常補貨",
-  steps: "衛生紙・洗衣精・柔軟精・濕紙巾・垃圾袋・貓砂・飼料",
+  steps: "柔軟精・濕紙巾",
 };
 
 /** Reminder time per date from the official monthly work schedule (only the time is ever shown). */
@@ -180,7 +180,7 @@ export const MONTHLY_ITEMS: Array<{ title: string; steps: string }> = [
   { title: "貓砂盆大洗", steps: "倒掉舊砂・溫水加中性清潔劑刷洗盆與砂鏟・擦乾換新砂" },
   { title: "冰箱整理", steps: "丟過期食物・濕布擦層板" },
   { title: "濾網與家電", steps: "洗冷氣和清淨機濾網晾乾・清吸塵器集塵盒和刷頭毛髮" },
-  { title: "日常補貨", steps: "衛生紙・洗衣精・柔軟精・濕紙巾・垃圾袋・貓砂・飼料" },
+  { title: "日常補貨", steps: "柔軟精・濕紙巾" },
 ];
 
 function plannedDay(id: string, reminderText: string, tasks: TaskItem[]): DayPlan {

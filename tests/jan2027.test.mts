@@ -53,7 +53,7 @@ eq("plan 1/10 icons", planGridCell("2027-01-10", none).icons, ["vacuum", "filter
 const t9 = resolveDayPlan("2027-01-09", none)!.tasks.find((t) => t.id === "litter-box-deep")!;
 eq("litter steps", t9.steps, "倒掉舊砂・溫水加中性清潔劑刷洗盆與砂鏟・擦乾換新砂");
 const t10 = resolveDayPlan("2027-01-10", none)!.tasks.find((t) => t.id === "restock")!;
-eq("restock steps", t10.steps, "衛生紙・洗衣精・柔軟精・濕紙巾・垃圾袋・貓砂・飼料");
+eq("restock steps", t10.steps, "柔軟精・濕紙巾");
 
 const shiftRe = /(^|[^A-Za-z])(NC|OC|[DWEF]\d*)([^A-Za-z0-9]|$)/;
 const texts: string[] = [];
